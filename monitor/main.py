@@ -9,7 +9,7 @@ import psycopg
 import yaml
 
 from monitor.alerts import AlertTracker, send_telegram
-from monitor.checker import ping
+from monitor.checker import check_tcp, ping
 from monitor.database import save_results
 
 log = logging.getLogger(__name__)
@@ -20,10 +20,17 @@ def load_config(path: str) -> dict:
         return yaml.safe_load(file)
 
 
+def check_device(device: dict):
+    port = device.get("port")
+    if port:
+        return check_tcp(device["host"], port)
+    return ping(device["host"])
+
+
 def run_checks(devices: list[dict]) -> list[tuple[dict, object]]:
     """Ping all devices at the same time, so one slow device doesn't delay the rest."""
     with ThreadPoolExecutor(max_workers=20) as pool:
-        results = list(pool.map(lambda device: ping(device["host"]), devices))
+        results = list(pool.map(check_device, devices))
     return list(zip(devices, results))
 
 

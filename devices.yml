@@ -17,3 +17,6 @@ devices:
     host: google.com
   - name: Wikipedia
     host: wikipedia.org
+  - name: GitHub website
+    host: github.com
+    port: 443

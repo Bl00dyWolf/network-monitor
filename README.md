@@ -16,13 +16,13 @@ devices.yml -> monitor (Python) -> PostgreSQL -> Grafana dashboard
                      +-> Telegram alerts
 ```
 
-Every 30 seconds the monitor sends 4 pings to each device at the same time. It
-saves the results, and alerts after 3 failed checks in a row, so one lost check
+Every 30 seconds the monitor checks all devices at the same time. It sends 4 pings
+to each one, or connects to a port if you set one. It saves the results, and alerts after 3 failed checks in a row, so one lost check
 doesn't cause a false alarm.
 
 | File | Purpose |
 |---|---|
-| `monitor/checker.py` | Runs ping and reads the result |
+| `monitor/checker.py` | Runs the ping and port checks |
 | `monitor/alerts.py` | Decides when to alert, sends Telegram messages |
 | `monitor/database.py` | Creates the tables and saves results |
 | `monitor/main.py` | Runs the check loop |
@@ -51,6 +51,24 @@ read the first time, so choose them before the first start.
 To see the monitor's log, run `docker compose logs -f monitor`.
 To stop, run `docker compose down`. Your data is kept.
 
+## Check a port instead of ping (optional)
+
+Add `port` to a device in `devices.yml` to check whether a service accepts
+connections. This also helps with devices that block ping.
+
+```yaml
+devices:
+  - name: GitHub website
+    host: github.com
+    port: 443
+```
+
+Devices without a `port` are checked with ping. Common ports are 443 (HTTPS),
+80 (HTTP) and 22 (SSH).
+
+For port checks, delay is the time taken to connect, including looking up the
+name. Packet loss is 0% when the connection works and 100% when it fails.
+
 ## Telegram alerts (optional)
 
 1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
@@ -68,7 +86,10 @@ python -m pytest
 
 ## Known limits
 
-- Some devices block ping, so they look down even when they work.
+- Some devices block ping, so they look down even when they work. If the device
+  has an open port, check that instead.
+- A port check only shows that a service accepts connections. A website that
+  returns an error page still counts as up.
 - Outage state is kept in memory. If the monitor restarts during an outage, it
   sends the alert again.
 - Old checks are never deleted, so the database keeps growing.

@@ -2,7 +2,9 @@
 
 import os
 import re
+import socket
 import subprocess
+import time
 from dataclasses import dataclass
 
 
@@ -50,3 +52,15 @@ def ping(host: str, count: int = 4, timeout_seconds: int = 2) -> PingResult:
     except subprocess.TimeoutExpired:
         return DOWN
     return parse_ping_output(completed.stdout)
+
+
+def check_tcp(host: str, port: int, timeout_seconds: int = 2) -> PingResult:
+    """Check whether a service accepts connections on a port."""
+    start = time.monotonic()
+    try:
+        connection = socket.create_connection((host, port), timeout=timeout_seconds)
+    except OSError:
+        return DOWN
+    connection.close()
+    latency_ms = (time.monotonic() - start) * 1000
+    return PingResult(is_up=True, latency_ms=latency_ms, packet_loss=0.0)
