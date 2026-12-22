@@ -4,7 +4,9 @@ Checks network devices for uptime, delay and packet loss, stores the history in
 PostgreSQL, shows it in Grafana, and sends a Telegram message when a device goes
 down or recovers.
 
-<!-- Add a screenshot of your dashboard here: ![Dashboard](docs/dashboard.png) -->
+![Dashboard](docs/dashboard.png)
+
+![Telegram alerts](docs/TelegramBot.png)
 
 ## How it works
 
