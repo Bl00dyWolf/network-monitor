@@ -1,0 +1,19 @@
+# How often to check, and how many failed checks in a row count as an outage.
+interval_seconds: 30
+failure_threshold: 3
+
+devices:
+  - name: Home router
+    host: 10.85.14.172        # change this to your own router's address
+  - name: Google DNS
+    host: 8.8.8.8
+  - name: Cloudflare DNS
+    host: 1.1.1.1
+  - name: GitHub
+    host: github.com
+  - name: Quad9 DNS
+    host: 9.9.9.9
+  - name: Google
+    host: google.com
+  - name: Wikipedia
+    host: wikipedia.org

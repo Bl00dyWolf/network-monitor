@@ -1,0 +1,142 @@
+{
+  "uid": "network-monitor",
+  "title": "Network monitor",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-1h", "to": "now" },
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Current status",
+      "description": "Result of the latest check in the selected time range",
+      "type": "table",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "gridPos": { "x": 0, "y": 0, "w": 14, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+          "rawSql": "SELECT DISTINCT ON (d.name)\n  d.name AS \"Device\",\n  d.host AS \"Address\",\n  CASE WHEN c.is_up THEN 'UP' ELSE 'DOWN' END AS \"Status\",\n  c.checked_at AS \"Last check\"\nFROM checks c\nJOIN devices d ON d.id = c.device_id\nWHERE $__timeFilter(c.checked_at)\nORDER BY d.name, c.checked_at DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Status" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "UP": { "color": "green", "index": 0 },
+                      "DOWN": { "color": "red", "index": 1 }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": { "showHeader": true }
+    },
+    {
+      "id": 2,
+      "title": "Uptime",
+      "description": "Share of checks that got a reply in the selected time range",
+      "type": "table",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "gridPos": { "x": 14, "y": 0, "w": 10, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+          "rawSql": "SELECT\n  d.name AS \"Device\",\n  (100.0 * avg(c.is_up::int))::float8 AS \"Uptime\",\n  count(*) AS \"Checks\"\nFROM checks c\nJOIN devices d ON d.id = c.device_id\nWHERE $__timeFilter(c.checked_at)\nGROUP BY d.name\nORDER BY \"Uptime\", d.name"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Uptime" },
+            "properties": [
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 2 },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+              { "id": "color", "value": { "mode": "thresholds" } },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "red", "value": null },
+                    { "color": "orange", "value": 95 },
+                    { "color": "green", "value": 99 }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": { "showHeader": true }
+    },
+    {
+      "id": 3,
+      "title": "Delay",
+      "description": "Average ping reply time. Gaps mean that no reply came back.",
+      "type": "timeseries",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "gridPos": { "x": 0, "y": 8, "w": 24, "h": 9 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+          "rawSql": "SELECT\n  c.checked_at AS \"time\",\n  d.name AS metric,\n  c.latency_ms AS value\nFROM checks c\nJOIN devices d ON d.id = c.device_id\nWHERE $__timeFilter(c.checked_at)\nORDER BY c.checked_at"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ms", "min": 0, "custom": { "lineWidth": 2, "spanNulls": false } },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 4,
+      "title": "Packet loss",
+      "type": "timeseries",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "gridPos": { "x": 0, "y": 17, "w": 24, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+          "rawSql": "SELECT\n  c.checked_at AS \"time\",\n  d.name AS metric,\n  c.packet_loss AS value\nFROM checks c\nJOIN devices d ON d.id = c.device_id\nWHERE $__timeFilter(c.checked_at)\nORDER BY c.checked_at"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "percent", "min": 0, "max": 100, "custom": { "lineWidth": 2 } },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    }
+  ]
+}
