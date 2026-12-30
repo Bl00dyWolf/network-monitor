@@ -2,7 +2,8 @@
 
 Checks network devices for uptime, delay and packet loss, stores the history in
 PostgreSQL, shows it in Grafana, and sends a Telegram message when a device goes
-down or recovers.
+down or recovers. Then it investigates **why** the device is down, and sends the
+likely cause with the evidence for it.
 
 ![Dashboard](docs/dashboard.png)
 
@@ -14,6 +15,8 @@ down or recovers.
 devices.yml -> monitor (Python) -> PostgreSQL -> Grafana dashboard
                      |
                      +-> Telegram alerts
+                     |
+                     +-> investigator -> cause and evidence in Telegram
 ```
 
 Every 30 seconds the monitor checks all devices at the same time. It sends 4 pings
@@ -26,6 +29,8 @@ doesn't cause a false alarm.
 | `monitor/alerts.py` | Decides when to alert, sends Telegram messages |
 | `monitor/database.py` | Creates the tables and saves results |
 | `monitor/main.py` | Runs the check loop |
+| `investigator/` | Finds the cause of an outage |
+| `lab/` | A virtual network with 17 faults, for testing the investigator |
 | `grafana/` | Data source and dashboard, loaded automatically |
 
 ## Run it
@@ -69,6 +74,83 @@ Devices without a `port` are checked with ping. Common ports are 443 (HTTPS),
 For port checks, delay is the time taken to connect, including looking up the
 name. Packet loss is 0% when the connection works and 100% when it fails.
 
+## Find the cause of an outage
+
+"Down" can mean many things: a stopped service, a wrong DNS record, a missing
+route, a firewall. The investigator runs five read-only checks (DNS, ping, TCP,
+HTTP and route) and names one of 12 causes. If the results fit none of them, it
+says "unknown" and shows everything it found.
+
+```
+🔎 Lab web shop: router_down
+A router on the way doesn't answer.
+• ping: 10.10.1.2 reports that the next machine doesn't answer.
+• route: The path does not reach the server: 10.10.1.2.
+Next step: Check the power, cable and interface of the router that doesn't answer.
+```
+
+To get this for your own device, tell the monitor what a healthy network looks
+like. All of these fields are needed, together with `host` and `port`:
+
+```yaml
+devices:
+  - name: Web shop
+    host: shop.example
+    port: 80
+    expected_ip: 192.0.2.80           # the address the name should have
+    dns_server: 192.0.2.53            # the DNS server that knows the name
+    path: [192.0.2.1, 198.51.100.1]   # routers on the way, nearest first
+```
+
+### Try it in the lab
+
+The lab is a small company network in Docker: an office, two routers and a web
+server. You break it on purpose and see whether the cause is found.
+
+```
+docker compose -f lab/docker-compose.yml up -d --build
+python -m lab.faults break router2_unplugged
+docker compose -f lab/docker-compose.yml exec probe python3 -m investigator
+python -m lab.faults repair router2_unplugged
+```
+
+To see the whole chain, from the alert to the cause, start the monitor inside the
+lab and break something in a second terminal. Without a Telegram token the
+messages appear in the log:
+
+```
+docker compose -f lab/docker-compose.yml exec probe python3 -m monitor.main
+```
+
+The lab has no database, so "Could not save results" is normal there.
+
+### Accuracy
+
+`python -m lab.evaluate` makes every fault in turn, asks the investigator, which
+isn't told what was broken, and compares the answers.
+
+Results are being measured.
+
+Read this number with care. The rules were written with these faults in mind, and
+the lab has one fault at a time, so a real network will be harder.
+
+### AI mode (optional, not measured yet)
+
+With `--ai`, Claude chooses which checks to run and explains the cause. It can
+only run the same five checks on the configured device, and its answer is
+accepted only if it cites checks that really ran. You need an
+[API key](https://platform.claude.com/), and each investigation costs money.
+
+```
+ANTHROPIC_API_KEY=... docker compose -f lab/docker-compose.yml up -d
+docker compose -f lab/docker-compose.yml exec probe python3 -m investigator --ai
+python -m lab.evaluate --ai
+```
+
+The loop is tested with a scripted stand-in for Claude. Its accuracy on the
+faults has not been measured, so there is no number here. Alerts always use the
+rules.
+
 ## Telegram alerts (optional)
 
 1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
@@ -93,3 +175,6 @@ python -m pytest
 - Outage state is kept in memory. If the monitor restarts during an outage, it
   sends the alert again.
 - Old checks are never deleted, so the database keeps growing.
+- The investigator reports one cause. If two things break at once, it names the
+  first one on the way from the name to the service.
+- A firewall that answers with a reset looks exactly like a stopped service.
