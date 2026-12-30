@@ -67,8 +67,18 @@ def explain_outages(devices: list[dict], token: str, chat_id: str) -> None:
     if not known:
         return
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for device, diagnosis in zip(known, pool.map(investigate, known)):
-            send_telegram(token, chat_id, describe(device, diagnosis))
+        for text in pool.map(explain, known):
+            if text:
+                send_telegram(token, chat_id, text)
+
+
+def explain(device: dict) -> str | None:
+    """Return the diagnosis as text. A failed investigation must not stop the monitor."""
+    try:
+        return describe(device, investigate(device))
+    except Exception:
+        log.exception("Could not investigate %s", device["name"])
+        return None
 
 
 def main() -> None:

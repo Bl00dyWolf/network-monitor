@@ -31,3 +31,12 @@ def test_alert_comes_first_and_the_cause_once(sent):
 def test_device_without_expected_ip_only_gets_the_alert(sent):
     main.run_once([{"name": "Router", "host": "10.0.0.1"}], AlertTracker(1), "", "")
     assert len(sent) == 1
+
+
+def test_a_failed_investigation_does_not_stop_the_monitor(sent, monkeypatch):
+    def broken(device):
+        raise KeyError("dns_server")  # for example, a field missing from devices.yml
+
+    monkeypatch.setattr(main, "investigate", broken)
+    main.run_once([{"name": "Shop", "host": "shop.lab", "expected_ip": "10.10.3.80"}], AlertTracker(1), "", "")
+    assert len(sent) == 1
