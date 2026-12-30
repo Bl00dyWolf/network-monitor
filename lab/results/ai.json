@@ -1,0 +1,758 @@
+{
+  "mode": "ai",
+  "measured_at": "2026-12-30T19:42:22+00:00",
+  "correct": 17,
+  "total": 18,
+  "trials": [
+    {
+      "fault": "none",
+      "expected": "healthy",
+      "answer": "healthy",
+      "correct": true,
+      "seconds": 8.3,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 57622\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:35:39 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.201 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.189 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.345 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.114 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.170 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.168 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.154 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.209 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.184 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.202 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.166 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.153 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.203 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.147 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.173 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2854ms\nrtt min/avg/max/mdev = 0.114/0.185/0.345/0.049 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "ok",
+          "summary": "The web page opens (HTTP 200).",
+          "raw": "HTTP 200",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.727 ms\n 2  10.10.2.3  0.583 ms\n 3  10.10.3.80  0.521 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "service_stopped",
+      "expected": "service_down",
+      "answer": "service_down",
+      "correct": true,
+      "seconds": 8.9,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48895\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:35:51 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.092 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.118 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.131 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.104 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.106 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.138 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.131 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.107 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.264 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.105 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.136 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2860ms\nrtt min/avg/max/mdev = 0.092/0.129/0.264/0.038 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.416 ms\n 2  10.10.2.3  0.346 ms\n 3  10.10.3.80  0.300 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "refused",
+          "summary": "10.10.3.80 port 80 refuses connections.",
+          "raw": "[Errno 111] Connection refused",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error [Errno 111] Connection refused>",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "service_frozen",
+      "expected": "service_hung",
+      "answer": "service_hung",
+      "correct": true,
+      "seconds": 12.3,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4707\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:36:04 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.089 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.144 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.121 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.137 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.124 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.067 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.133 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.138 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.168 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.144 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.129 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2854ms\nrtt min/avg/max/mdev = 0.067/0.126/0.168/0.022 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_answer",
+          "summary": "The connection opens, but no page comes back.",
+          "raw": "timed out",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.059 ms\n 2  10.10.2.3  0.037 ms\n 3  10.10.3.80  0.167 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "service_files_lost",
+      "expected": "service_error",
+      "answer": "service_error",
+      "correct": true,
+      "seconds": 8.4,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 26696\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:36:21 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.298 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.137 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.133 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.117 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.122 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.142 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.087 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.131 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.150 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2855ms\nrtt min/avg/max/mdev = 0.087/0.140/0.298/0.044 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "error",
+          "summary": "The web server answers with error 404.",
+          "raw": "HTTP Error 404: File not found",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.058 ms\n 2  10.10.2.3  0.102 ms\n 3  10.10.3.80  0.064 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "dns_stopped",
+      "expected": "dns_server_down",
+      "answer": "dns_server_down",
+      "correct": true,
+      "seconds": 8.3,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "no_answer",
+          "summary": "DNS server 10.10.1.53 did not answer.",
+          "raw": ";; communications error to 10.10.1.53#53: connection refused\n\n; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; no servers could be reached",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.111 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.140 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.123 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.119 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.085 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.146 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.136 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.118 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.120 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.136 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.133 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.155 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.133 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.133 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2852ms\nrtt min/avg/max/mdev = 0.085/0.128/0.155/0.016 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "ok",
+          "summary": "The web page opens (HTTP 200).",
+          "raw": "HTTP 200",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.052 ms\n 2  10.10.2.3  0.055 ms\n 3  10.10.3.80  0.095 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "dns_record_changed",
+      "expected": "dns_wrong_record",
+      "answer": "dns_wrong_record",
+      "correct": true,
+      "seconds": 8.2,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "wrong_address",
+          "summary": "shop.lab resolves to 10.10.3.99, but should be 10.10.3.80.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1183\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.99\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:36:45 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.130 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.185 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.125 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.093 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.095 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.142 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.127 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.136 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.115 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.141 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.140 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.137 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2855ms\nrtt min/avg/max/mdev = 0.093/0.131/0.185/0.020 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "ok",
+          "summary": "The web page opens (HTTP 200).",
+          "raw": "HTTP 200",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.047 ms\n 2  10.10.2.3  0.029 ms\n 3  10.10.3.80  0.035 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "dns_record_deleted",
+      "expected": "dns_record_missing",
+      "answer": "dns_record_missing",
+      "correct": true,
+      "seconds": 8.4,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "no_such_name",
+          "summary": "DNS server 10.10.1.53 does not know shop.lab.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 55212\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:36:58 UTC 2026\n;; MSG SIZE  rcvd: 37",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.078 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.122 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.140 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.122 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.130 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.115 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.147 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.148 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.151 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.132 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.134 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.160 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.232 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2854ms\nrtt min/avg/max/mdev = 0.078/0.139/0.232/0.031 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "ok",
+          "summary": "The web page opens (HTTP 200).",
+          "raw": "HTTP 200",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.290 ms\n 2  10.10.2.3  0.246 ms\n 3  10.10.3.80  0.211 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "route_deleted",
+      "expected": "route_missing",
+      "answer": "route_missing",
+      "correct": true,
+      "seconds": 15.8,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1733\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:37:10 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "net_unreachable",
+          "summary": "10.10.1.2 reports that it has no route to that network.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\nFrom 10.10.1.2 icmp_seq=1 Destination Net Unreachable\nFrom 10.10.1.2 icmp_seq=2 Destination Net Unreachable\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 0 received, +2 errors, 100% packet loss, time 2853ms",
+          "reported_by": "10.10.1.2"
+        },
+        {
+          "check": "tcp",
+          "status": "unreachable",
+          "summary": "10.10.3.80 port 80 can't be reached (ENETUNREACH).",
+          "raw": "[Errno 101] Network is unreachable",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "route_reversed",
+      "expected": "routing_loop",
+      "answer": "routing_loop",
+      "correct": true,
+      "seconds": 12.8,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23273\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:37:30 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "loop",
+          "summary": "10.10.2.3 reports that the packet travelled too long without arriving.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\nFrom 10.10.2.3 icmp_seq=1 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=2 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=3 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=4 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=5 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=6 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=7 Time to live exceeded\nFrom 10.10.2.3 icmp_seq=11 Time to live exceeded\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 0 received, +8 errors, 100% packet loss, time 2854ms",
+          "reported_by": "10.10.2.3"
+        },
+        {
+          "check": "tcp",
+          "status": "unreachable",
+          "summary": "10.10.3.80 port 80 can't be reached (EHOSTUNREACH).",
+          "raw": "[Errno 113] No route to host",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error [Errno 113] No route to host>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: 10.10.1.2 > 10.10.1.2 > 10.10.1.2.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.034 ms\n 2  *\n 3  10.10.1.2  0.026 ms\n 4  *\n 5  10.10.1.2  0.058 ms\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "router1_unplugged",
+      "expected": "router_down",
+      "answer": "router_down",
+      "correct": true,
+      "seconds": 20.3,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38360\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:37:48 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "host_unreachable",
+          "summary": "10.10.1.10 reports that the next machine doesn't answer.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\nFrom 10.10.1.10 icmp_seq=3 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=4 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=5 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=6 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=7 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=8 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=9 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=10 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=11 Destination Host Unreachable\nFrom 10.10.1.10 icmp_seq=12 Destination Host Unreachable\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 0 received, +10 errors, 100% packet loss, time 6876ms\npipe 6\nping: sendmsg: No route to host",
+          "reported_by": "10.10.1.10"
+        },
+        {
+          "check": "tcp",
+          "status": "unreachable",
+          "summary": "10.10.3.80 port 80 can't be reached (EHOSTUNREACH).",
+          "raw": "[Errno 113] No route to host",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: nothing.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  *\n 2  *\n 3  *\n 4  *\n 5  *\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "router2_unplugged",
+      "expected": "router_down",
+      "answer": "router_down",
+      "correct": true,
+      "seconds": 30.5,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13920\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:38:12 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "host_unreachable",
+          "summary": "10.10.1.2 reports that the next machine doesn't answer.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\nFrom 10.10.1.2 icmp_seq=1 Destination Host Unreachable\nFrom 10.10.1.2 icmp_seq=2 Destination Host Unreachable\nFrom 10.10.1.2 icmp_seq=3 Destination Host Unreachable\nFrom 10.10.1.2 icmp_seq=4 Destination Host Unreachable\n\n--- 10.10.3.80 ping statistics ---\n5 packets transmitted, 0 received, +4 errors, 100% packet loss, time 12277ms",
+          "reported_by": "10.10.1.2"
+        },
+        {
+          "check": "tcp",
+          "status": "unreachable",
+          "summary": "10.10.3.80 port 80 can't be reached (EHOSTUNREACH).",
+          "raw": "[Errno 113] No route to host",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: 10.10.1.2.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.435 ms\n 2  *\n 3  *\n 4  *\n 5  *\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "server_unplugged",
+      "expected": "server_down",
+      "answer": "server_down",
+      "correct": true,
+      "seconds": 18.3,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40270\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:38:47 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "host_unreachable",
+          "summary": "10.10.2.3 reports that the next machine doesn't answer.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\nFrom 10.10.2.3 icmp_seq=7 Destination Host Unreachable\nFrom 10.10.2.3 icmp_seq=8 Destination Host Unreachable\nFrom 10.10.2.3 icmp_seq=9 Destination Host Unreachable\nFrom 10.10.2.3 icmp_seq=10 Destination Host Unreachable\nFrom 10.10.2.3 icmp_seq=11 Destination Host Unreachable\nFrom 10.10.2.3 icmp_seq=12 Destination Host Unreachable\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 0 received, +6 errors, 100% packet loss, time 2854ms\npipe 9",
+          "reported_by": "10.10.2.3"
+        },
+        {
+          "check": "tcp",
+          "status": "no_answer",
+          "summary": "10.10.3.80 port 80 gives no answer.",
+          "raw": "timed out",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error timed out>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: 10.10.1.2 > 10.10.2.3.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.486 ms\n 2  10.10.2.3  0.380 ms\n 3  *\n 4  *\n 5  *\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "bad_link",
+      "expected": "packet_loss",
+      "answer": "packet_loss",
+      "correct": true,
+      "seconds": 12.5,
+      "evidence": [
+        {
+          "check": "ping",
+          "status": "packet_loss",
+          "summary": "10.10.3.80 answers ping with 46.6667% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.103 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.208 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.192 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.207 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.137 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.128 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.148 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 8 received, 46.6667% packet loss, time 2855ms\nrtt min/avg/max/mdev = 0.103/0.157/0.208/0.036 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55912\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:39:09 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "open",
+          "summary": "10.10.3.80 port 80 accepts connections.",
+          "raw": "connected",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "ok",
+          "summary": "The web page opens (HTTP 200).",
+          "raw": "HTTP 200",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.284 ms\n 2  10.10.2.3  0.235 ms\n 3  *\n 4  10.10.3.80  0.175 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "firewall_silent",
+      "expected": "firewall_block",
+      "answer": "firewall_block",
+      "correct": true,
+      "seconds": 15.7,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 46266\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:39:26 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.091 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.182 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.199 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.123 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.112 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.117 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.147 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.173 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.113 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.141 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.113 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.109 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.134 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2858ms\nrtt min/avg/max/mdev = 0.091/0.135/0.199/0.028 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "no_answer",
+          "summary": "10.10.3.80 port 80 gives no answer.",
+          "raw": "timed out",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error timed out>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.337 ms\n 2  10.10.2.3  0.258 ms\n 3  10.10.3.80  0.213 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "firewall_message",
+      "expected": "firewall_block",
+      "answer": "firewall_block",
+      "correct": true,
+      "seconds": 9.4,
+      "evidence": [
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.126 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.232 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.350 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.177 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.221 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.169 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.115 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.139 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.121 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.201 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.201 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.177 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.160 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.125 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2855ms\nrtt min/avg/max/mdev = 0.115/0.176/0.350/0.058 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "unreachable",
+          "summary": "10.10.3.80 port 80 can't be reached (EHOSTUNREACH).",
+          "raw": "[Errno 113] No route to host",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.073 ms\n 2  10.10.2.3  0.051 ms\n 3  10.10.3.80  0.081 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "firewall_reset",
+      "expected": "firewall_block",
+      "answer": "service_down",
+      "correct": false,
+      "seconds": 8.4,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14180\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:40:00 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "replies",
+          "summary": "10.10.3.80 answers ping with 0% loss.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n64 bytes from 10.10.3.80: icmp_seq=1 ttl=62 time=0.104 ms\n64 bytes from 10.10.3.80: icmp_seq=2 ttl=62 time=0.147 ms\n64 bytes from 10.10.3.80: icmp_seq=3 ttl=62 time=0.151 ms\n64 bytes from 10.10.3.80: icmp_seq=4 ttl=62 time=0.110 ms\n64 bytes from 10.10.3.80: icmp_seq=5 ttl=62 time=0.130 ms\n64 bytes from 10.10.3.80: icmp_seq=6 ttl=62 time=0.121 ms\n64 bytes from 10.10.3.80: icmp_seq=7 ttl=62 time=0.129 ms\n64 bytes from 10.10.3.80: icmp_seq=8 ttl=62 time=0.106 ms\n64 bytes from 10.10.3.80: icmp_seq=9 ttl=62 time=0.167 ms\n64 bytes from 10.10.3.80: icmp_seq=10 ttl=62 time=0.135 ms\n64 bytes from 10.10.3.80: icmp_seq=11 ttl=62 time=0.150 ms\n64 bytes from 10.10.3.80: icmp_seq=12 ttl=62 time=0.132 ms\n64 bytes from 10.10.3.80: icmp_seq=13 ttl=62 time=0.133 ms\n64 bytes from 10.10.3.80: icmp_seq=14 ttl=62 time=0.130 ms\n64 bytes from 10.10.3.80: icmp_seq=15 ttl=62 time=0.116 ms\n\n--- 10.10.3.80 ping statistics ---\n15 packets transmitted, 15 received, 0% packet loss, time 2853ms\nrtt min/avg/max/mdev = 0.104/0.130/0.167/0.017 ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "refused",
+          "summary": "10.10.3.80 port 80 refuses connections.",
+          "raw": "[Errno 111] Connection refused",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error [Errno 111] Connection refused>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "complete",
+          "summary": "The path reaches the server: 10.10.1.2 > 10.10.2.3 > 10.10.3.80.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.052 ms\n 2  10.10.2.3  0.034 ms\n 3  10.10.3.80  0.048 ms",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "return_route_deleted",
+      "expected": "unknown",
+      "answer": "unknown",
+      "correct": true,
+      "seconds": 62.5,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15769\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:40:13 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "no_reply",
+          "summary": "10.10.3.80 does not answer ping.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n\n--- 10.10.3.80 ping statistics ---\n5 packets transmitted, 0 received, 100% packet loss, time 12313ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "no_answer",
+          "summary": "10.10.3.80 port 80 gives no answer.",
+          "raw": "timed out",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error timed out>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: 10.10.1.2.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.088 ms\n 2  *\n 3  *\n 4  *\n 5  *\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    },
+    {
+      "fault": "server_ignores_all",
+      "expected": "unknown",
+      "answer": "unknown",
+      "correct": true,
+      "seconds": 63.4,
+      "evidence": [
+        {
+          "check": "dns",
+          "status": "correct",
+          "summary": "shop.lab resolves to 10.10.3.80, as expected.",
+          "raw": "; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @10.10.1.53 shop.lab A\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 16543\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;shop.lab.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nshop.lab.\t\t0\tIN\tA\t10.10.3.80\n\n;; Query time: 0 msec\n;; SERVER: 10.10.1.53#53(10.10.1.53) (UDP)\n;; WHEN: Wed Dec 30 19:41:21 UTC 2026\n;; MSG SIZE  rcvd: 53",
+          "reported_by": ""
+        },
+        {
+          "check": "ping",
+          "status": "no_reply",
+          "summary": "10.10.3.80 does not answer ping.",
+          "raw": "PING 10.10.3.80 (10.10.3.80) 56(84) bytes of data.\n\n--- 10.10.3.80 ping statistics ---\n5 packets transmitted, 0 received, 100% packet loss, time 12433ms",
+          "reported_by": ""
+        },
+        {
+          "check": "tcp",
+          "status": "no_answer",
+          "summary": "10.10.3.80 port 80 gives no answer.",
+          "raw": "timed out",
+          "reported_by": ""
+        },
+        {
+          "check": "http",
+          "status": "no_connection",
+          "summary": "No connection, so no page.",
+          "raw": "<urlopen error timed out>",
+          "reported_by": ""
+        },
+        {
+          "check": "route",
+          "status": "incomplete",
+          "summary": "The path does not reach the server: 10.10.1.2 > 10.10.2.3.",
+          "raw": "traceroute to 10.10.3.80 (10.10.3.80), 6 hops max, 60 byte packets\n 1  10.10.1.2  0.085 ms\n 2  10.10.2.3  0.053 ms\n 3  *\n 4  *\n 5  *\n 6  *",
+          "reported_by": ""
+        }
+      ]
+    }
+  ]
+}
