@@ -129,7 +129,14 @@ The lab has no database, so "Could not save results" is normal there.
 `python -m lab.evaluate` makes every fault in turn, asks the investigator, which
 isn't told what was broken, and compares the answers.
 
-Results are being measured.
+| Mode | Correct | Measured |
+|---|---|---|
+| Rules | **34 of 36** | 30 December 2026, 17 faults and a healthy network, two rounds |
+
+The full answers with evidence are in [lab/results/rules.json](lab/results/rules.json).
+Both misses are the same fault: a firewall that fakes the server's own "nothing is
+listening" reply. Two of the faults are not in the list of causes, and there the
+correct answer is "unknown".
 
 Read this number with care. The rules were written with these faults in mind, and
 the lab has one fault at a time, so a real network will be harder.

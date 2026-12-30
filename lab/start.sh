@@ -7,7 +7,12 @@ case "$ROLE" in
   probe)    # the investigator works from here
     ip route add 10.10.2.0/24 via 10.10.1.2
     ip route add 10.10.3.0/24 via 10.10.1.2
-    ip route replace default via 10.10.9.1  # the real internet, for the AI mode
+    ip route replace default via 10.10.9.1  # the real internet
+    # Ask the lab's DNS server about .lab names, and Docker about all others.
+    # So Telegram and the AI mode still work while the lab's DNS is broken.
+    dnsmasq --no-resolv --no-hosts --cache-size=0 --listen-address=127.0.0.1 \
+      --bind-interfaces --server=/lab/10.10.1.53 --server=127.0.0.11
+    echo "nameserver 127.0.0.1" > /etc/resolv.conf
     ;;
   dns)      # answers "where is shop.lab?"
     echo "10.10.3.80 shop.lab" > /etc/lab-hosts
