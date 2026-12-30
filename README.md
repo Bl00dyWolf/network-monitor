@@ -132,16 +132,18 @@ isn't told what was broken, and compares the answers.
 | Mode | Correct | Measured |
 |---|---|---|
 | Rules | **34 of 36** | 30 December 2026, 17 faults and a healthy network, two rounds |
+| AI (Claude Opus 5.6) | **17 of 18** | 30 December 2026, the same faults, one round |
 
-The full answers with evidence are in [lab/results/rules.json](lab/results/rules.json).
-Both misses are the same fault: a firewall that fakes the server's own "nothing is
-listening" reply. Two of the faults are not in the list of causes, and there the
+The full answers with evidence are in [rules.json](lab/results/rules.json) and
+[ai.json](lab/results/ai.json). Every miss is the same fault: a firewall that fakes
+the server's own "nothing is listening" reply. No check can see the difference, so
+the AI misses it too. Two of the faults are not in the list of causes, and there the
 correct answer is "unknown".
 
-Read this number with care. The rules were written with these faults in mind, and
+Read these numbers with care. The rules were written with these faults in mind, and
 the lab has one fault at a time, so a real network will be harder.
 
-### AI mode (optional, not measured yet)
+### AI mode (optional)
 
 With `--ai`, Claude chooses which checks to run and explains the cause. It can
 only run the same five checks on the configured device, and its answer is
@@ -161,9 +163,9 @@ docker compose -f lab/docker-compose.yml exec probe python3 -m investigator --ai
 python -m lab.evaluate --ai
 ```
 
-The loop is tested with a scripted stand-in for Claude. Its accuracy on the
-faults has not been measured, so there is no number here. Alerts always use the
-rules.
+In the lab the AI did as well as the rules, but not better, and it took longer.
+Alerts therefore always use the rules, which are free and give the same answer
+every time. The unit tests use a scripted stand-in for Claude, so they need no key.
 
 ## Telegram alerts (optional)
 
