@@ -40,6 +40,10 @@ def run_trial(fault: str | None, ai: bool) -> dict:
     started = time.monotonic()
     try:
         answer = ask(ai)
+    except RuntimeError as error:
+        # One failed answer counts as a miss, and the other trials still run.
+        print(str(error).splitlines()[-1])
+        answer = {"cause": "error", "evidence": []}
     finally:
         seconds = round(time.monotonic() - started, 1)
         if fault:

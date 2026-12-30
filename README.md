@@ -146,10 +146,17 @@ the lab has one fault at a time, so a real network will be harder.
 With `--ai`, Claude chooses which checks to run and explains the cause. It can
 only run the same five checks on the configured device, and its answer is
 accepted only if it cites checks that really ran. You need an
-[API key](https://platform.claude.com/), and each investigation costs money.
+[API key](https://platform.claude.com/), and each investigation costs money. Put
+the key in a file named `lab/.env`, which Git ignores:
 
 ```
-ANTHROPIC_API_KEY=... docker compose -f lab/docker-compose.yml up -d
+ANTHROPIC_API_KEY=your-key
+```
+
+Then restart the lab, so that it reads the key:
+
+```
+docker compose -f lab/docker-compose.yml up -d
 docker compose -f lab/docker-compose.yml exec probe python3 -m investigator --ai
 python -m lab.evaluate --ai
 ```
