@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import psycopg
 import yaml
 
+from investigator.diagnose import describe, investigate
 from monitor.alerts import AlertTracker, send_telegram
 from monitor.checker import check_tcp, ping
 from monitor.database import save_results
@@ -36,12 +37,14 @@ def run_checks(devices: list[dict]) -> list[tuple[dict, object]]:
 
 def run_once(devices: list[dict], tracker: AlertTracker, token: str, chat_id: str) -> None:
     results = run_checks(devices)
+    went_down = []
 
     # Alerts come first, so they still go out when the database is unavailable.
     for device, result in results:
         event = tracker.update(device["name"], result.is_up)
         if event == "down":
             send_telegram(token, chat_id, f"🔴 {device['name']} ({device['host']}) is DOWN")
+            went_down.append(device)
         elif event == "recovered":
             send_telegram(token, chat_id, f"🟢 {device['name']} ({device['host']}) is back up")
 
@@ -52,6 +55,30 @@ def run_once(devices: list[dict], tracker: AlertTracker, token: str, chat_id: st
 
     up_count = sum(result.is_up for _, result in results)
     log.info("%d of %d devices up", up_count, len(results))
+
+    # Finding the cause takes some seconds, so it must not delay the alerts above.
+    explain_outages(went_down, token, chat_id)
+
+
+def explain_outages(devices: list[dict], token: str, chat_id: str) -> None:
+    """Send a second message with the likely cause and the evidence for it."""
+    # Without expected_ip the investigator can't know what healthy looks like.
+    known = [device for device in devices if "expected_ip" in device]
+    if not known:
+        return
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for text in pool.map(explain, known):
+            if text:
+                send_telegram(token, chat_id, text)
+
+
+def explain(device: dict) -> str | None:
+    """Return the diagnosis as text. A failed investigation must not stop the monitor."""
+    try:
+        return describe(device, investigate(device))
+    except Exception:
+        log.exception("Could not investigate %s", device["name"])
+        return None
 
 
 def main() -> None:

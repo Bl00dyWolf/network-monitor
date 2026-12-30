@@ -1,0 +1,12 @@
+# The monitor and the investigator both read this file inside the lab.
+interval_seconds: 5
+failure_threshold: 3
+
+devices:
+  - name: Lab web shop
+    host: shop.lab
+    port: 80
+    # Extra facts for the investigator: what a healthy network looks like.
+    expected_ip: 10.10.3.80
+    dns_server: 10.10.1.53
+    path: [10.10.1.2, 10.10.2.3]  # routers on the way, nearest first
